@@ -22,3 +22,38 @@
     document.head.appendChild(sdk);
   })();
 </script>
+<script>
+  // Reddit Pixel
+  if (!window.rdt) {
+    const rdt = window.rdt = function () {
+      if (rdt.sendEvent) rdt.sendEvent.apply(rdt, arguments);
+      else rdt.callQueue.push(arguments);
+    };
+    rdt.callQueue = [];
+    const reddit = document.createElement('script');
+    reddit.async = true;
+    reddit.src = 'https://www.redditstatic.com/ads/pixel.js';
+    document.head.appendChild(reddit);
+    rdt('init', 'p2_1bf6gfyo53u4k');
+    rdt('track', 'PageVisit');
+  }
+
+  // Meta Pixel
+  if (!window.fbq) {
+    const fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    window._fbq = window._fbq || fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    const meta = document.createElement('script');
+    meta.async = true;
+    meta.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(meta);
+    fbq('init', '2554088951750232');
+    fbq('track', 'PageView');
+  }
+</script>
