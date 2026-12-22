@@ -1,0 +1,24 @@
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G34G2WN6GT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-G34G2WN6GT');
+</script>
+<script>
+  (function () {
+    const host = 'https://e.stashapp.cc';
+    const sdk = document.createElement('script');
+    sdk.src = host + '/static/array.js';
+    sdk.async = true;
+    sdk.onload = function () {
+      window.posthog.init('phc_m3hQcB9NECUhzWgdYLKy9TQmui9NfFJaRyVa9ucjnDJj', {
+        api_host: host,
+        ui_host: 'https://posthog.a250.ca',
+        person_profiles: 'identified_only',
+        disable_session_recording: true
+      });
+    };
+    document.head.appendChild(sdk);
+  })();
+</script>
